@@ -1,0 +1,36 @@
+{
+    "name": "fom/module-setup-fixtures-cms-hyva-tailwind-jit",
+    "description": "Hyvä CMS Tailwind JIT CSS adapter for the FriendsOfMagento setup-fixtures CMS installer.",
+    "type": "magento2-module",
+    "license": "OSL-3.0",
+    "homepage": "https://github.com/FriendsOfMagento/module-setup-fixtures-cms-hyva-tailwind-jit",
+    "authors": [
+        {
+            "name": "FriendsOfMagento",
+            "homepage": "https://github.com/FriendsOfMagento",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/FriendsOfMagento/module-setup-fixtures-cms-hyva-tailwind-jit/issues",
+        "source": "https://github.com/FriendsOfMagento/module-setup-fixtures-cms-hyva-tailwind-jit"
+    },
+    "require": {
+        "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+        "fom/module-setup-fixtures": "^1.0",
+        "fom/module-setup-fixtures-cms": "^1.0",
+        "hyva-themes/magento2-cms-tailwind-jit": "^2.0.0",
+        "magento/framework": "^103.0.7"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Fom\\SetupFixturesCmsHyvaTailwindJit\\": ""
+        }
+    }
+}

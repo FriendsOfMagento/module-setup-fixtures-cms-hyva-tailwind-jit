@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Fom\SetupFixturesCmsHyvaTailwindJit\Model\ManagedField\IsTailwindJitEnabled\Virtual" type="Fom\SetupFixtures\Model\Entity\ManagedField\BooleanField">
+        <arguments>
+            <argument name="code" xsi:type="string">is_tailwindcss_jit_enabled</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Fom\SetupFixturesCmsHyvaTailwindJit\Model\ManagedField\TailwindCss\Virtual" type="Fom\SetupFixtures\Model\Entity\ManagedField\DefaultField">
+        <arguments>
+            <argument name="code" xsi:type="string">tailwindcss</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="Fom\SetupFixturesCmsHyvaTailwindJit\Model\Block\Processor\TailwindCss\Virtual" type="Fom\SetupFixturesCmsHyvaTailwindJit\Model\Entity\Processor\TailwindCssPersister">
+        <arguments>
+            <argument name="table" xsi:type="const">Hyva\CmsTailwindJit\Observer\Adminhtml\PersistCmsBlockTailwindCss::TABLE</argument>
+            <argument name="scopeType" xsi:type="string">block</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Fom\SetupFixturesCmsHyvaTailwindJit\Model\Page\Processor\TailwindCss\Virtual" type="Fom\SetupFixturesCmsHyvaTailwindJit\Model\Entity\Processor\TailwindCssPersister">
+        <arguments>
+            <argument name="table" xsi:type="const">Hyva\CmsTailwindJit\Observer\Adminhtml\PersistCmsPageTailwindCss::TABLE</argument>
+            <argument name="scopeType" xsi:type="string">page</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="Fom\SetupFixturesCms\Model\Block\ManagedFieldProvider\Virtual">
+        <arguments>
+            <argument name="fields" xsi:type="array">
+                <item name="is_tailwindcss_jit_enabled" xsi:type="object">Fom\SetupFixturesCmsHyvaTailwindJit\Model\ManagedField\IsTailwindJitEnabled\Virtual</item>
+                <item name="tailwindcss" xsi:type="object">Fom\SetupFixturesCmsHyvaTailwindJit\Model\ManagedField\TailwindCss\Virtual</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Fom\SetupFixturesCms\Model\Block\Loader\Virtual">
+        <arguments>
+            <argument name="loadSteps" xsi:type="array">
+                <item name="tailwindcss_file" sortOrder="30" xsi:type="object">Fom\SetupFixturesCmsHyvaTailwindJit\Model\Fixture\Step\TailwindCssFileStep</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Fom\SetupFixturesCms\Model\Block\Installer\Virtual">
+        <arguments>
+            <argument name="processors" xsi:type="array">
+                <item name="tailwindcss" xsi:type="object">Fom\SetupFixturesCmsHyvaTailwindJit\Model\Block\Processor\TailwindCss\Virtual</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="Fom\SetupFixturesCms\Model\Page\ManagedFieldProvider\Virtual">
+        <arguments>
+            <argument name="fields" xsi:type="array">
+                <item name="is_tailwindcss_jit_enabled" xsi:type="object">Fom\SetupFixturesCmsHyvaTailwindJit\Model\ManagedField\IsTailwindJitEnabled\Virtual</item>
+                <item name="tailwindcss" xsi:type="object">Fom\SetupFixturesCmsHyvaTailwindJit\Model\ManagedField\TailwindCss\Virtual</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Fom\SetupFixturesCms\Model\Page\Loader\Virtual">
+        <arguments>
+            <argument name="loadSteps" xsi:type="array">
+                <item name="tailwindcss_file" sortOrder="30" xsi:type="object">Fom\SetupFixturesCmsHyvaTailwindJit\Model\Fixture\Step\TailwindCssFileStep</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Fom\SetupFixturesCms\Model\Page\Installer\Virtual">
+        <arguments>
+            <argument name="processors" xsi:type="array">
+                <item name="tailwindcss" xsi:type="object">Fom\SetupFixturesCmsHyvaTailwindJit\Model\Page\Processor\TailwindCss\Virtual</item>
+            </argument>
+        </arguments>
+    </virtualType>
+</config>
